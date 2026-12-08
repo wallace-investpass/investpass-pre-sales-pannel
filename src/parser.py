@@ -105,7 +105,8 @@ def parse_slack_block(header, body, ano=None, taxonomia=None):
 
     taxonomia = taxonomia or tax.load_taxonomia()
     canal_raw = fields.get("canal", "")
-    partes_canal = re.split(r'\s*-\s*', canal_raw, maxsplit=1)
+    # Só separa no hífen com espaço em volta ("associada - Fulano"); "E-mail" não é sufixo.
+    partes_canal = re.split(r'\s+[-–—]\s+|\s+[-–—]\s*(?=\S)', canal_raw, maxsplit=1)
     canal_principal = partes_canal[0].strip()
     if canal_principal.lower() in ("associada", "associado"):
         canal_principal = "Associados"
@@ -121,6 +122,13 @@ def parse_slack_block(header, body, ano=None, taxonomia=None):
             origem_raw = parceiro
 
     agendado_por = header.strip()
+
+    # "prospecção Linkedin" não diz qual perfil prospectou: só mapeia quando o
+    # agendador tem origem própria de LinkedIn configurada (hoje, o Igor — seção 3).
+    if re.match(r'prospec[cç][aã]o\s+(pelo\s+|no\s+|via\s+)?linkedin$', tax._fold(origem_raw)):
+        origem_linkedin = taxonomia.get("prospeccao_linkedin_por_agendador", {}).get(agendado_por)
+        if origem_linkedin:
+            origem_raw = origem_linkedin
 
     data_iso = _ddmm_to_iso(fields["data"], ano)
 

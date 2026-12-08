@@ -53,6 +53,15 @@ def normalize_origem(value, taxonomia):
     (seção 3 do CLAUDE.md)."""
     todas = taxonomia["origem_propria"] + taxonomia["origem_externa"]
     folded = _fold(value or "")
+    alias = taxonomia.get("aliases_origem", {}).get(folded)
+    if alias:
+        return alias, True
+    # "Parceiro - Caju": o prefixo só diz que é um parceiro; a origem é o parceiro.
+    m = re.match(r"parceiro\s*[-–—]\s*(.+)$", (value or "").strip(), re.I)
+    if m:
+        parceiro, ok = _match_canonical(m.group(1), taxonomia["origem_externa"])
+        if ok:
+            return parceiro, True
     if folded == "indicacao externa":
         return "Associados", True
     if folded.startswith("indicacao externa") and re.match(r"indica[cç][aã]o externa\s*[-–—]\s*\S", (value or "").strip(), re.I):
@@ -61,6 +70,9 @@ def normalize_origem(value, taxonomia):
 
 
 def normalize_canal(value, taxonomia):
+    alias = taxonomia.get("aliases_canal", {}).get(_fold(value or ""))
+    if alias:
+        return alias, True
     return _match_canonical(value, taxonomia["canal_agendamento"])
 
 

@@ -5,6 +5,7 @@
     "LinkedIn Vini",
     "LinkedIn Seixas",
     "LinkedIn Raolho",
+    "LinkedIn Igor",
     "Lista Fria",
     "Landing Page",
     "CONARH",
@@ -26,6 +27,15 @@
     "Referral",
     "Embaixadores"
   ],
+  "aliases_origem": {
+    "feirinha caju": "Caju"
+  },
+  "aliases_canal": {
+    "e-mail": "Email"
+  },
+  "prospeccao_linkedin_por_agendador": {
+    "Igor Ramos": "LinkedIn Igor"
+  },
   "apelidos_pessoas": {
     "Vinicius Almeida": "Vini",
     "Lucas Pedroso": "Raolho",

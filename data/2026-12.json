@@ -150,6 +150,22 @@
       "cargo": null,
       "raw": "",
       "criadoEm": "2026-11-10T13:56:42"
+    },
+    {
+      "id": "a44f9af1",
+      "empresa": "IQVIA",
+      "data": "2026-12-15",
+      "origem": "Associados",
+      "origemReconhecida": true,
+      "origemTipo": "externa",
+      "canal": "Associados",
+      "canalReconhecido": true,
+      "agendadoPor": "Lucas Pedroso",
+      "status": "a_realizar",
+      "noShow": false,
+      "pipedriveId": 4372,
+      "raw": "",
+      "criadoEm": "2026-12-09T16:51:35"
     }
   ]
 }
